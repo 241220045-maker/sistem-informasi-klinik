@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard Admin | SIM Klinik</title>
+
+<!-- Bootstrap -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<!-- Font Awesome -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<!-- Chart JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+
+}
+
+body{
+
+background:#f4f7fc;
+
+}
+
+/*================ SIDEBAR ================*/
+
+.sidebar{
+
+position:fixed;
+
+left:0;
+top:0;
+
+width:260px;
+
+height:100vh;
+
+background:#0d6efd;
+
+color:white;
+
+overflow-y:auto;
+
+transition:.3s;
+
+z-index:1000;
+
+}
+
+.logo{
+
+padding:25px;
+
+text-align:center;
+
+font-size:23px;
+
+font-weight:bold;
+
+border-bottom:1px solid rgba(255,255,255,.2);
+
+}
+
+.sidebar ul{
+
+list-style:none;
+
+padding:0;
+
+}
+
+.sidebar ul li{
+
+margin:5px 0;
+
+}
+
+.sidebar ul li a{
+
+display:block;
+
+padding:15px 25px;
+
+color:white;
+
+text-decoration:none;
+
+transition:.3s;
+
+}
+
+.sidebar ul li a:hover{
+
+background:rgba(255,255,255,.15);
+
+padding-left:35px;
+
+}
+
+.sidebar i{
+
+width:25px;
+
+}
+
+/*================ CONTENT ================*/
+
+.main{
+
+margin-left:260px;
+
+padding:20px;
+
+}
+
+/*================ NAVBAR ================*/
+
+.topbar{
+
+background:white;
+
+padding:15px 25px;
+
+border-radius:15px;
+
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:30px;
+
+}
+
+.profile{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+}
+
+.profile img{
+
+width:45px;
+
+height:45px;
+
+border-radius:50%;
+
+}
+
+/*================ CARD ================*/
+
+.stat-card{
+
+border:none;
+
+border-radius:20px;
+
+color:white;
+
+overflow:hidden;
+
+transition:.3s;
+
+}
+
+.stat-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.icon-box{
+
+font-size:45px;
+
+opacity:.3;
+
+position:absolute;
+
+right:20px;
+
+top:15px;
+
+}
+
+.bg1{
+
+background:#0d6efd;
+
+}
+
+.bg2{
+
+background:#198754;
+
+}
+
+.bg3{
+
+background:#dc3545;
+
+}
+
+.bg4{
+
+background:#ffc107;
+
+color:#222;
+
+}
+
+.bg5{
+
+background:#20c997;
+
+}
+
+.bg6{
+
+background:#6f42c1;
+
+}
+
+.chart-card{
+
+background:white;
+
+padding:20px;
+
+border-radius:20px;
+
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+.table-card{
+
+background:white;
+
+padding:20px;
+
+border-radius:20px;
+
+margin-top:30px;
+
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+@media(max-width:992px){
+
+.sidebar{
+
+width:80px;
+
+}
+
+.sidebar span{
+
+display:none;
+
+}
+
+.main{
+
+margin-left:80px;
+
+}
+
+.logo{
+
+font-size:18px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.sidebar{
+
+display:none;
+
+}
+
+.main{
+
+margin-left:0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<i class="fa-solid fa-hospital"></i>
+
+SIM Klinik
+
+</div>
+
+<ul>
+
+<li>
+
+<a href="dashboard.html">
+
+<i class="fa fa-house"></i>
+
+<span>Dashboard</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="pasien.html">
+
+<i class="fa fa-users"></i>
+
+<span>Data Pasien</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="dokter.html">
+
+<i class="fa fa-user-doctor"></i>
+
+<span>Data Dokter</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="obat.html">
+
+<i class="fa fa-pills"></i>
+
+<span>Data Obat</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="poli.html">
+
+<i class="fa fa-hospital-user"></i>
+
+<span>Data Poli</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="pemeriksaan.html">
+
+<i class="fa fa-notes-medical"></i>
+
+<span>Pemeriksaan</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="pembayaran.html">
+
+<i class="fa fa-money-bill-wave"></i>
+
+<span>Pembayaran</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="laporan.html">
+
+<i class="fa fa-file-lines"></i>
+
+<span>Laporan</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="index.html">
+
+<i class="fa fa-right-from-bracket"></i>
+
+<span>Logout</span>
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+<div>
+
+<h3>Dashboard Admin</h3>
+
+<p>Selamat Datang di Sistem Informasi Manajemen Klinik</p>
+
+</div>
+
+<div class="profile">
+
+<img src="https://i.pravatar.cc/100?img=12">
+
+<div>
+
+<b>Administrator</b>
+
+<br>
+
+<small>Online</small>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD STATISTIK -->
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="card stat-card bg1">
+
+<div class="card-body position-relative">
+
+<div class="icon-box">
+
+<i class="fa fa-users"></i>
+
+</div>
+
+<h5>Total Pasien</h5>
+
+<h2>1.256</h2>
+
+<p>Data pasien aktif</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card stat-card bg2">
+
+<div class="card-body position-relative">
+
+<div class="icon-box">
+
+<i class="fa fa-user-doctor"></i>
+
+</div>
+
+<h5>Dokter</h5>
+
+<h2>18</h2>
+
+<p>Dokter bertugas</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card stat-card bg3">
+
+<div class="card-body position-relative">
+
+<div class="icon-box">
+
+<i class="fa fa-pills"></i>
+
+</div>
+
+<h5>Obat</h5>
+
+<h2>324</h2>
+
+<p>Stok tersedia</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card stat-card bg4">
+
+<div class="card-body position-relative">
+
+<div class="icon-box">
+
+<i class="fa fa-hospital"></i>
+
+</div>
+
+<h5>Poli</h5>
+
+<h2>10</h2>
+
+<p>Poli aktif</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card stat-card bg5">
+
+<div class="card-body position-relative">
+
+<div class="icon-box">
+
+<i class="fa fa-file-medical"></i>
+
+</div>
+
+<h5>Pemeriksaan</h5>
+
+<h2>238</h2>
+
+<p>Bulan ini</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card stat-card bg6">
+
+<div class="card-body position-relative">
+
+<div class="icon-box">
+
+<i class="fa fa-money-bill-wave"></i>
+
+</div>
+
+<h5>Pendapatan</h5>
+
+<h2>Rp 84 Juta</h2>
+
+<p>Bulan ini</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+    <!-- ================= DASHBOARD CONTENT ================= -->
+
+    <div class="row mt-4">
+
+        <!-- Grafik -->
+
+        <div class="col-lg-8 mb-4">
+
+            <div class="chart-card">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <h4 class="mb-0">
+
+                        <i class="fa-solid fa-chart-line text-primary"></i>
+
+                        Grafik Pemeriksaan Pasien
+
+                    </h4>
+
+                    <span class="badge bg-primary">
+
+                        Tahun 2026
+
+                    </span>
+
+                </div>
+
+                <canvas id="chartPasien" height="110"></canvas>
+
+            </div>
+
+        </div>
+
+        <!-- Quick Menu -->
+
+        <div class="col-lg-4 mb-4">
+
+            <div class="chart-card">
+
+                <h4 class="mb-4">
+
+                    <i class="fa-solid fa-bolt text-warning"></i>
+
+                    Quick Menu
+
+                </h4>
+
+                <div class="d-grid gap-3">
+
+                    <a href="pasien.html" class="btn btn-primary">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        Data Pasien
+
+                    </a>
+
+                    <a href="dokter.html" class="btn btn-success">
+
+                        <i class="fa-solid fa-user-doctor"></i>
+
+                        Data Dokter
+
+                    </a>
+
+                    <a href="obat.html" class="btn btn-danger">
+
+                        <i class="fa-solid fa-pills"></i>
+
+                        Data Obat
+
+                    </a>
+
+                    <a href="pemeriksaan.html" class="btn btn-warning">
+
+                        <i class="fa-solid fa-notes-medical"></i>
+
+                        Pemeriksaan
+
+                    </a>
+
+                    <a href="laporan.html" class="btn btn-dark">
+
+                        <i class="fa-solid fa-file-lines"></i>
+
+                        Laporan
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= ROW KEDUA ================= -->
+
+    <div class="row">
+
+        <!-- Aktivitas -->
+
+        <div class="col-lg-8">
+
+            <div class="table-card">
+
+                <h4 class="mb-4">
+
+                    <i class="fa-solid fa-clock-rotate-left text-primary"></i>
+
+                    Aktivitas Terbaru
+
+                </h4>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-primary">
+
+                            <tr>
+
+                                <th>Jam</th>
+
+                                <th>Aktivitas</th>
+
+                                <th>Petugas</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>08:10</td>
+
+                                <td>Pendaftaran Pasien Baru</td>
+
+                                <td>Admin</td>
+
+                                <td>
+
+                                    <span class="badge bg-success">
+
+                                        Selesai
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>09:15</td>
+
+                                <td>Pemeriksaan Poli Umum</td>
+
+                                <td>Dr. Andi</td>
+
+                                <td>
+
+                                    <span class="badge bg-warning text-dark">
+
+                                        Proses
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>10:20</td>
+
+                                <td>Pembayaran Pasien</td>
+
+                                <td>Kasir</td>
+
+                                <td>
+
+                                    <span class="badge bg-success">
+
+                                        Lunas
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>11:45</td>
+
+                                <td>Input Data Obat</td>
+
+                                <td>Admin</td>
+
+                                <td>
+
+                                    <span class="badge bg-info">
+
+                                        Berhasil
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>13:00</td>
+
+                                <td>Pemeriksaan Gigi</td>
+
+                                <td>Dr. Sinta</td>
+
+                                <td>
+
+                                    <span class="badge bg-primary">
+
+                                        Berjalan
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Jadwal Dokter -->
+
+        <div class="col-lg-4">
+
+            <div class="table-card">
+
+                <h4 class="mb-4">
+
+                    <i class="fa-solid fa-calendar-days text-success"></i>
+
+                    Jadwal Dokter Hari Ini
+
+                </h4>
+
+                <ul class="list-group">
+
+                    <li class="list-group-item">
+
+                        <strong>08.00 - 11.00</strong>
+
+                        <br>
+
+                        Dr. Andi
+
+                    </li>
+
+                    <li class="list-group-item">
+
+                        <strong>09.00 - 12.00</strong>
+
+                        <br>
+
+                        Dr. Sinta
+
+                    </li>
+
+                    <li class="list-group-item">
+
+                        <strong>13.00 - 16.00</strong>
+
+                        <br>
+
+                        Dr. Rudi
+
+                    </li>
+
+                    <li class="list-group-item">
+
+                        <strong>16.00 - 20.00</strong>
+
+                        <br>
+
+                        Dr. Dewi
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= PENGUMUMAN ================= -->
+
+    <div class="table-card mt-4">
+
+        <h4 class="mb-3">
+
+            <i class="fa-solid fa-bullhorn text-danger"></i>
+
+            Pengumuman
+
+        </h4>
+
+        <div class="alert alert-info">
+
+            <strong>Informasi:</strong>
+
+            Seluruh data pasien wajib diperbarui sebelum akhir bulan.
+
+        </div>
+
+        <div class="alert alert-warning">
+
+            <strong>Perhatian:</strong>
+
+            Backup database dilakukan setiap pukul 23.00 WIB.
+
+        </div>
+
+        <div class="alert alert-success">
+
+            <strong>Update:</strong>
+
+            Sistem Informasi Klinik berjalan normal.
+
+        </div>
+
+    </div>
+        <!-- ================= FOOTER ================= -->
+
+    <footer class="text-center mt-5 mb-3">
+
+        <hr>
+
+        <p class="text-muted">
+
+            © 2026 Sistem Informasi Manajemen Klinik
+
+            <br>
+
+            Dibuat menggunakan HTML, CSS, JavaScript, Bootstrap 5 & Chart.js
+
+        </p>
+
+    </footer>
+
+</div>
+
+<!-- ================= BOOTSTRAP ================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ================= CHART ================= -->
+
+<script>
+
+const ctx = document.getElementById("chartPasien");
+
+new Chart(ctx, {
+
+    type: "line",
+
+    data: {
+
+        labels: [
+
+            "Jan",
+
+            "Feb",
+
+            "Mar",
+
+            "Apr",
+
+            "Mei",
+
+            "Jun",
+
+            "Jul",
+
+            "Ags",
+
+            "Sep",
+
+            "Okt",
+
+            "Nov",
+
+            "Des"
+
+        ],
+
+        datasets: [
+
+        {
+
+            label: "Jumlah Pemeriksaan",
+
+            data: [
+
+                110,
+
+                140,
+
+                165,
+
+                180,
+
+                210,
+
+                240,
+
+                260,
+
+                245,
+
+                275,
+
+                295,
+
+                320,
+
+                350
+
+            ],
+
+            borderWidth:3,
+
+            borderColor:"#0d6efd",
+
+            backgroundColor:"rgba(13,110,253,.15)",
+
+            fill:true,
+
+            tension:.4,
+
+            pointRadius:5,
+
+            pointHoverRadius:7
+
+        }
+
+        ]
+
+    },
+
+    options:{
+
+        responsive:true,
+
+        plugins:{
+
+            legend:{
+
+                display:true
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+<!-- ================= DIGITAL CLOCK ================= -->
+
+<script>
+
+const topbar = document.querySelector(".topbar");
+
+const jam = document.createElement("div");
+
+jam.id = "clock";
+
+jam.style.fontWeight = "600";
+
+jam.style.fontSize = "17px";
+
+topbar.appendChild(jam);
+
+function updateClock(){
+
+    const now = new Date();
+
+    jam.innerHTML = now.toLocaleString("id-ID");
+
+}
+
+updateClock();
+
+setInterval(updateClock,1000);
+
+</script>
+
+<!-- ================= CARD HOVER ================= -->
+
+<script>
+
+const cards = document.querySelectorAll(".stat-card");
+
+cards.forEach(card=>{
+
+    card.addEventListener("mouseenter",()=>{
+
+        card.style.transform="translateY(-10px) scale(1.02)";
+
+        card.style.transition=".3s";
+
+    });
+
+    card.addEventListener("mouseleave",()=>{
+
+        card.style.transform="translateY(0)";
+
+    });
+
+});
+
+</script>
+
+<!-- ================= ACTIVE SIDEBAR ================= -->
+
+<script>
+
+const links=document.querySelectorAll(".sidebar a");
+
+const current=window.location.pathname.split("/").pop();
+
+links.forEach(link=>{
+
+    if(link.getAttribute("href")==current){
+
+        link.style.background="rgba(255,255,255,.20)";
+
+        link.style.fontWeight="bold";
+
+        link.style.borderLeft="5px solid white";
+
+    }
+
+});
+
+</script>
+
+<!-- ================= WELCOME MESSAGE ================= -->
+
+<script>
+
+window.onload=function(){
+
+setTimeout(function(){
+
+console.log("Dashboard SIM Klinik berhasil dimuat.");
+
+},500);
+
+}
+
+</script>
+
+</body>
+
+</html>

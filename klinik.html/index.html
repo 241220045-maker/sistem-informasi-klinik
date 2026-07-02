@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistem Informasi Manajemen Klinik</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow fixed-top">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fa-solid fa-hospital"></i>
+                Klinik Sehat Sentosa
+            </a>
+
+            <button class="navbar-toggler"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hero">Beranda</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tentang">Tentang</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#layanan">Layanan</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#keunggulan">Keunggulan</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#statistik">Statistik</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimoni">Testimoni</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#kontak">Kontak</a>
+                    </li>
+
+                    <li class="nav-item ms-3">
+
+                        <a href="login.html" class="btn btn-light text-primary fw-bold">
+
+                            Login
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ================= HERO ================= -->
+
+    <section id="hero" class="hero">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-6">
+
+                    <h1 class="display-4 fw-bold">
+
+                        Sistem Informasi
+                        <span class="text-primary">
+                            Manajemen Klinik
+                        </span>
+
+                    </h1>
+
+                    <p class="lead mt-4">
+
+                        Solusi digital untuk pengelolaan data pasien,
+                        dokter, obat, pemeriksaan,
+                        pembayaran hingga laporan klinik.
+
+                    </p>
+
+                    <a href="login.html"
+                        class="btn btn-primary btn-lg mt-3">
+
+                        <i class="fa-solid fa-right-to-bracket"></i>
+
+                        Masuk Sistem
+
+                    </a>
+
+                </div>
+
+                <div class="col-lg-6 text-center">
+
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=900"
+                        class="img-fluid rounded shadow hero-img">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= TENTANG ================= -->
+
+    <section id="tentang" class="py-5 bg-light">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2>Tentang Klinik</h2>
+
+                <p>
+
+                    Klinik Sehat Sentosa merupakan fasilitas pelayanan
+                    kesehatan yang memberikan pelayanan terbaik dengan
+                    sistem informasi modern.
+
+                </p>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-4">
+
+                    <div class="card border-0 shadow h-100">
+
+                        <div class="card-body text-center">
+
+                            <i class="fa-solid fa-user-doctor fa-3x text-primary mb-3"></i>
+
+                            <h4>Dokter Profesional</h4>
+
+                            <p>
+
+                                Dokter berpengalaman dan bersertifikat.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card border-0 shadow h-100">
+
+                        <div class="card-body text-center">
+
+                            <i class="fa-solid fa-stethoscope fa-3x text-primary mb-3"></i>
+
+                            <h4>Pelayanan Cepat</h4>
+
+                            <p>
+
+                                Sistem antrian dan pelayanan digital.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card border-0 shadow h-100">
+
+                        <div class="card-body text-center">
+
+                            <i class="fa-solid fa-heart-pulse fa-3x text-primary mb-3"></i>
+
+                            <h4>Peralatan Modern</h4>
+
+                            <p>
+
+                                Didukung teknologi kesehatan terbaru.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= LAYANAN ================= -->
+
+    <section id="layanan" class="py-5">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2>Layanan Klinik</h2>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-3">
+
+                    <div class="card shadow border-0 h-100">
+
+                        <div class="card-body text-center">
+
+                            <i class="fa-solid fa-notes-medical fa-3x text-primary mb-3"></i>
+
+                            <h5>Pemeriksaan Umum</h5>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card shadow border-0 h-100">
+
+                        <div class="card-body text-center">
+
+                            <i class="fa-solid fa-syringe fa-3x text-primary mb-3"></i>
+
+                            <h5>Vaksinasi</h5>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card shadow border-0 h-100">
+
+                        <div class="card-body text-center">
+
+                            <i class="fa-solid fa-x-ray fa-3x text-primary mb-3"></i>
+
+                            <h5>Laboratorium</h5>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card shadow border-0 h-100">
+
+                        <div class="card-body text-center">
+
+                            <i class="fa-solid fa-pills fa-3x text-primary mb-3"></i>
+
+                            <h5>Apotek</h5>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= KEUNGGULAN ================= -->
+
+    <section id="keunggulan" class="py-5 bg-light">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h2 class="fw-bold">Keunggulan Klinik</h2>
+
+<p class="text-muted">
+Mengapa memilih Klinik Sehat Sentosa?
+</p>
+
+</div>
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<div class="card shadow border-0 rounded-4">
+
+<div class="card-body p-4">
+
+<h4 class="text-primary mb-4">
+
+<i class="fas fa-award"></i>
+
+Keunggulan Kami
+
+</h4>
+
+<ul class="list-group list-group-flush">
+
+<li class="list-group-item">
+<i class="fas fa-check-circle text-primary me-2"></i>
+Pelayanan 24 Jam
+</li>
+
+<li class="list-group-item">
+<i class="fas fa-check-circle text-primary me-2"></i>
+Dokter Berpengalaman
+</li>
+
+<li class="list-group-item">
+<i class="fas fa-check-circle text-primary me-2"></i>
+Peralatan Medis Modern
+</li>
+
+<li class="list-group-item">
+<i class="fas fa-check-circle text-primary me-2"></i>
+Ruang Tunggu Nyaman
+</li>
+
+<li class="list-group-item">
+<i class="fas fa-check-circle text-primary me-2"></i>
+Rekam Medis Digital
+</li>
+
+<li class="list-group-item">
+<i class="fas fa-check-circle text-primary me-2"></i>
+Pelayanan Cepat & Ramah
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-6 text-center">
+
+<img src="sidak menyadik.png"
+     class="img-fluid rounded-4 shadow-lg keunggulan-img"
+     alt="Dokter Klinik">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+    <!-- ================= STATISTIK ================= -->
+
+    <section id="statistik" class="py-5 text-center">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-md-3">
+
+                    <h1 class="text-primary counter">2500</h1>
+
+                    <p>Pasien</p>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <h1 class="text-primary counter">18</h1>
+
+                    <p>Dokter</p>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <h1 class="text-primary counter">10</h1>
+
+                    <p>Poli</p>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <h1 class="text-primary counter">98</h1>
+
+                    <p>% Kepuasan</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= TESTIMONI ================= -->
+
+    <section id="testimoni" class="py-5 bg-light">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2>Testimoni Pasien</h2>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-4">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-body">
+
+                            ⭐⭐⭐⭐⭐
+
+                            <p class="mt-3">
+
+                                Pelayanan sangat cepat dan ramah.
+
+                            </p>
+
+                            <b>Andi</b>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-body">
+
+                            ⭐⭐⭐⭐⭐
+
+                            <p class="mt-3">
+
+                                Dokter profesional dan fasilitas lengkap.
+
+                            </p>
+
+                            <b>Siti</b>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-body">
+
+                            ⭐⭐⭐⭐⭐
+
+                            <p class="mt-3">
+
+                                Sangat puas menggunakan layanan klinik.
+
+                            </p>
+
+                            <b>Budi</b>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= KONTAK ================= -->
+
+    <section id="kontak" class="py-5">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-lg-6">
+
+                    <h2>Hubungi Kami</h2>
+
+                    <p>
+
+                        <i class="fa-solid fa-location-dot text-primary"></i>
+
+                        BTN Griya Wisata Permai Blok B.10
+
+                    </p>
+
+                    <p>
+
+                        <i class="fa-solid fa-phone text-primary"></i>
+
+                        0895-2053-1867
+
+                    </p>
+
+                    <p>
+
+                        <i class="fa-solid fa-envelope text-primary"></i>
+
+                        klinik@email.com
+
+                    </p>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                     <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.8156384490944!2d111.51372917501223!3d0.06643269993291012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31fe2186c8a38c85%3A0xbf4ee5ff7d457e48!2sBTN%20Griya%20Wisata%20Permai%20Blok%20B.10!5e0!3m2!1sid!2sid!4v1782905235248!5m2!1sid!2sid"
+                width="100%"
+                height="350"
+                style="border:0; border-radius:15px;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="bg-primary text-white text-center p-4">
+
+        © 2026 Sistem Informasi Manajemen Klinik |
+        Dibuat menggunakan HTML, CSS, JavaScript & Bootstrap 5
+
+    </footer>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
